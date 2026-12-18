@@ -1,0 +1,23 @@
+ANTIVOL PREMIUM — PACKAGE WEB CONSOLIDÉ
+
+Version de base : V0.8 Geoapify, enrichie avec les fonctionnalités de suivi et de galerie introduites dans les versions antérieures.
+
+FONCTIONS INCLUSES DANS LE CODE WEB
+- Connexion Google via Supabase.
+- Gestion et sélection de plusieurs appareils.
+- Tableau de bord et commandes à distance (selon disponibilité du téléphone et du backend).
+- Historique des positions GPS avec heure de capture, heure de réception, précision et fournisseur de localisation.
+- Carte interactive basée sur MapLibre / OpenFreeMap.
+- Géocodage inversé : adresse associée à un relevé GPS.
+- Recherche de lieux proches avec distance calculée depuis le point GPS.
+- Calcul d'itinéraires piétons et affichage des instructions retournées par le fournisseur cartographique.
+- Demande de photo frontale et galerie privée lorsque le connecteur Android, les autorisations, le réseau et le backend le permettent.
+
+LIMITES À CONNAÎTRE
+- Une commande envoyée ne garantit pas son exécution : le téléphone doit être en ligne et le service Android doit être actif.
+- La capture photo n'est pas invisible : les autorisations et indicateurs de confidentialité Android restent applicables.
+- Android ne permet pas à une application ordinaire d'empêcher l'arrêt système par le bouton Marche/Arrêt ni de contourner le verrouillage système.
+- L'APK fournie est une build de test/debug ; valider sur les appareils réels avant diffusion.
+- Le site statique dépend du projet Supabase, de ses règles, tables, bucket privé et Edge Function déjà configurés.
+
+Publication : voir DEPLOYER-SUR-GITHUB-PAGES.md.
