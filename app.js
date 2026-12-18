@@ -22,7 +22,7 @@
     pairing: ['Associer votre téléphone Android', 'Saisissez ce code dans le connecteur ANTIVOL PREMIUM installé sur votre appareil.'],
     login: ['Connexion à ANTIVOL PREMIUM', 'Connectez-vous à votre espace sécurisé ou créez votre compte propriétaire.'],
     notify: ['Accès gratuit', 'La création de compte et l’utilisation de l’espace personnel sont gratuites pendant la phase de lancement.'],
-    addDevice: ['Association du connecteur Android', 'Installez le connecteur officiel sur votre Android, saisissez le code à usage unique généré depuis votre compte et acceptez explicitement les autorisations nécessaires.'],
+    addDevice: ['Association du connecteur Android', 'Le site génère automatiquement un code à usage unique. Ouvrez l’application ANTIVOL PREMIUM sur votre Android, collez ce code, puis confirmez l’association. Accordez ensuite les autorisations demandées.'],
     lock: ['Verrouillage du téléphone', 'Associez votre téléphone et activez l’autorisation Android de verrouillage pour utiliser cette commande.'],
     sound: ['Faire sonner le téléphone', 'Le téléphone doit être associé, connecté et autorisé à recevoir les commandes.'],
     report: ['Déclarer une perte ou un vol', 'Confirmez cette action pour créer un dossier et lancer les actions autorisées sur votre téléphone associé.'],
