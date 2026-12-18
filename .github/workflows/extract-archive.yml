@@ -1,0 +1,27 @@
+name: Extract ANTIVOL PREMIUM archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/extract-archive.yml"
+      - "ANTIVOL_PREMIUM_COMPLET_GITHUB_PAGES.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract website files to repository root
+        run: |
+          mkdir -p /tmp/antivol-site
+          unzip -q ANTIVOL_PREMIUM_COMPLET_GITHUB_PAGES.zip -d /tmp/antivol-site
+          cp -a /tmp/antivol-site/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html app.js styles.css antivol-cloud-client.js antivol-config.js antivol-config.example.js AUTH-CONFIG.md DEPLOYER-SUR-GITHUB-PAGES.md CARTE-ET-ADRESSES.md INSTALLER-ANDROID.md MISE-A-JOUR.md DEPLOIEMENT_FINAL.txt RECUPERATION_SOURCE.md HISTORIQUE-CONSOLIDATION.md .gitignore downloads
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract ANTIVOL PREMIUM website files"
+            git push
+          fi
