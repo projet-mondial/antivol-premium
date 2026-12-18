@@ -60,10 +60,13 @@
     get isConfigured() { return Boolean(client); },
     signInGoogle: async () => {
       if (!client) throw new Error('Backend non configuré.');
+      const redirectUrl = new URL('./', window.location.href);
+      redirectUrl.searchParams.set('auth', 'google');
+      redirectUrl.hash = '';
       return client.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/?auth=google`,
+          redirectTo: redirectUrl.toString(),
           queryParams: { prompt: 'select_account' }
         }
       });
