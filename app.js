@@ -161,27 +161,34 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
   }
+  let openingDashboard = false;
   async function openDemo() {
+    if (openingDashboard || !app.classList.contains('hidden')) return;
     if (!window.ANTIVOL_CLOUD?.isConfigured) {
       showToast('Le serveur ANTIVOL PREMIUM n’est pas configuré.');
       return;
     }
-    const session = await window.ANTIVOL_CLOUD.getSession().catch(() => null);
-    if (!session?.user) {
-      showModal('login');
-      const intro = document.querySelector('.auth-intro');
-      if (intro) intro.textContent = 'Connectez-vous avec Google pour ouvrir votre espace personnel.';
-      return;
+    openingDashboard = true;
+    try {
+      const session = await window.ANTIVOL_CLOUD.getSession().catch(() => null);
+      if (!session?.user) {
+        showModal('login');
+        const intro = document.querySelector('.auth-intro');
+        if (intro) intro.textContent = 'Connectez-vous avec Google pour ouvrir votre espace personnel.';
+        return;
+      }
+      landing.classList.add('hidden');
+      app.classList.remove('hidden');
+      window.scrollTo({top:0, behavior:'smooth'});
+      switchTab('overview');
+      history.replaceState(null, '', '#demo');
+      await refreshDevices();
+      await refreshActivity();
+      refreshLocationHistory();
+      refreshPhotoGallery();
+    } finally {
+      openingDashboard = false;
     }
-    landing.classList.add('hidden');
-    app.classList.remove('hidden');
-    window.scrollTo({top:0, behavior:'smooth'});
-    switchTab('overview');
-    history.replaceState(null, '', '#demo');
-    await refreshDevices();
-    await refreshActivity();
-    refreshLocationHistory();
-    refreshPhotoGallery();
   }
   function openHome() {
     app.classList.add('hidden');
@@ -685,7 +692,7 @@
     window.ANTIVOL_CLOUD.onAuthStateChange((event, session) => {
       if (session?.user) updateAccountDisplay(session.user); else updateAccountDisplay(null);
       if (event === 'SIGNED_OUT') openHome();
-      if (event === 'SIGNED_IN' && session?.user && (location.search.includes('auth=google') || location.hash === '#demo')) {
+      if (event === 'SIGNED_IN' && session?.user) {
         const provider = 'google';
         window.ANTIVOL_CLOUD.saveProfile({
           fullName: session.user.user_metadata?.full_name || session.user.user_metadata?.name || '',
@@ -702,8 +709,10 @@
           fullName: session.user.user_metadata?.full_name || session.user.user_metadata?.name || '',
           authProvider: provider
         }).catch(error => console.warn('Profil non synchronisé:', error));
+        // Une session valide suffit : ne pas dépendre des paramètres de retour OAuth,
+        // qui peuvent être retirés après l'échange PKCE.
+        if (app.classList.contains('hidden')) await openDemo();
       }
-      if (session && (location.hash === '#demo' || location.search.includes('auth=google') || location.hash.includes('access_token'))) openDemo();
     }).catch(() => {});
   }
   setInterval(() => { if (!app.classList.contains('hidden')) { refreshDevices(); refreshActivity(); } }, 15000);
